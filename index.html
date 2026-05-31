@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FAME-T | Smartphone-Based Multimodal Affective-Temporal Dataset</title>
+    <meta
+      name="description"
+      content="FAME-T is a smartphone-based face-audio multimodal affective-temporal dataset for long-term in-the-wild affect sensing."
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="#top">FAME-T</a>
+        <div class="nav-links">
+          <a href="#overview">Overview</a>
+          <a href="#dataset">Dataset</a>
+          <a href="#method">ASV-Net</a>
+          <a href="#benchmarks">Benchmarks</a>
+          <a href="#access">Data Access</a>
+          <a href="#citation">Citation</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-inner">
+          <p class="eyebrow">Smartphone-based long-term affect sensing</p>
+          <h1>FAME-T</h1>
+          <p class="subtitle">
+            A Face-Audio Multimodal Affective-Temporal Dataset for long-term
+            in-the-wild affect sensing and intra-individual affective variability modeling.
+          </p>
+          <div class="hero-actions" aria-label="Main actions">
+            <a class="button primary" href="#access">Request Dataset Access</a>
+            <a class="button secondary" href="#citation">Citation</a>
+            <a class="button secondary disabled" aria-disabled="true" href="#code">Code Coming Soon</a>
+          </div>
+          <div class="notice">
+            Dataset files are not publicly downloadable from this page. Access is granted only after
+            review of a signed Data Use Agreement.
+          </div>
+        </div>
+      </section>
+
+      <section class="metrics" aria-label="Dataset summary metrics">
+        <div class="metric">
+          <span class="metric-value">200</span>
+          <span class="metric-label">participants</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value">6,000</span>
+          <span class="metric-label">face-audio sessions</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value">30</span>
+          <span class="metric-label">sessions per participant</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value">87k</span>
+          <span class="metric-label">pairwise variability samples</span>
+        </div>
+      </section>
+
+      <section id="overview" class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Overview</p>
+          <h2>Towards long-term in-the-wild affect sensing</h2>
+        </div>
+        <div class="two-column">
+          <div>
+            <p>
+              FAME-T is a smartphone-based multimodal dataset collected under naturalistic
+              daily conditions. Unlike laboratory or web-collected affective datasets that
+              often contain exaggerated and decontextualized expressions, FAME-T focuses on
+              self-recorded, spontaneous, and temporally continuous affective behavior.
+            </p>
+            <p>
+              The dataset supports both instantaneous affect recognition and long-term
+              intra-individual affective variability estimation. It is designed for research
+              on continuous affect sensing, mental health monitoring, personalized affective
+              computing, and temporally grounded multimodal modeling.
+            </p>
+          </div>
+          <div class="compact-panel">
+            <h3>Key Contributions</h3>
+            <ul class="check-list">
+              <li>Naturalistic smartphone-based face-audio recordings.</li>
+              <li>Long-term observations across approximately three months.</li>
+              <li>Professional affect annotation on a signed valence-arousal scale.</li>
+              <li>ASV-Net for state estimation and variability estimation.</li>
+              <li>VAT space for temporally anchored affective trajectories.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="dataset" class="section alt">
+        <div class="section-heading">
+          <p class="eyebrow">Dataset</p>
+          <h2>FAME-T dataset details</h2>
+        </div>
+        <div class="detail-grid">
+          <article class="detail">
+            <h3>Collection Protocol</h3>
+            <p>
+              Each participant self-recorded paired facial images and short audio clips using
+              a personal smartphone. Participants were instructed to record naturally during
+              free time rather than performing predefined expressions.
+            </p>
+          </article>
+          <article class="detail">
+            <h3>Modalities</h3>
+            <p>
+              Each session contains a frontal face-and-neck image and a synchronized audio clip.
+              Audio was recorded by reading a system-generated random numeric sequence to reduce
+              semantic bias and emphasize paralinguistic affective cues.
+            </p>
+          </article>
+          <article class="detail">
+            <h3>Annotation</h3>
+            <p>
+              Three trained professionals independently annotated each sample. Valence was
+              encoded on a signed scale from -5 to +5, and the final score was computed as the
+              arithmetic mean of the independent annotations.
+            </p>
+          </article>
+          <article class="detail">
+            <h3>Time Span</h3>
+            <p>
+              Data collection was conducted from January 5 to March 29, 2023. The long-term
+              protocol enables analysis of intra-individual affective trajectories rather than
+              isolated affective snapshots.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Comparison</p>
+          <h2>Positioning among affective datasets</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dataset</th>
+                <th>Setting</th>
+                <th>Modality</th>
+                <th>Recording Span</th>
+                <th>Device</th>
+                <th>Sessions per Subject</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>CK+</td>
+                <td>Lab-recorded</td>
+                <td>Video</td>
+                <td>Single session</td>
+                <td>Professional camera</td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <td>RAF-DB</td>
+                <td>Web-scraped in-the-wild</td>
+                <td>Visual</td>
+                <td>Single session</td>
+                <td>Various cameras</td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <td>CMU-MOSEI</td>
+                <td>In-the-wild</td>
+                <td>Audio, visual, text</td>
+                <td>Single session</td>
+                <td>Various cameras</td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <td>Aff-Wild1/2</td>
+                <td>Web-scraped in-the-wild</td>
+                <td>Audio, visual</td>
+                <td>Single session</td>
+                <td>Various cameras</td>
+                <td>1</td>
+              </tr>
+              <tr class="highlight-row">
+                <td>FAME-T</td>
+                <td>Self-recorded in-the-wild</td>
+                <td>Audio, visual</td>
+                <td>Multiple sessions</td>
+                <td>Smartphone</td>
+                <td>30</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="method" class="section alt">
+        <div class="section-heading">
+          <p class="eyebrow">Method</p>
+          <h2>ASV-Net: Affective State-Variability Network</h2>
+        </div>
+        <div class="method-grid">
+          <article class="method">
+            <span class="method-index">01</span>
+            <h3>State Estimation Branch</h3>
+            <p>
+              SEB estimates instantaneous affective valence from single-session facial and
+              acoustic cues. It combines modality-specific encoders with an adaptive image-audio
+              fusion module to integrate visual and paralinguistic information.
+            </p>
+          </article>
+          <article class="method">
+            <span class="method-index">02</span>
+            <h3>Variability Estimation Branch</h3>
+            <p>
+              VEB uses a Siamese architecture to compare cross-session facial observations
+              from the same individual and classify minor versus significant long-term
+              affective variability.
+            </p>
+          </article>
+          <article class="method">
+            <span class="method-index">03</span>
+            <h3>VAT Space</h3>
+            <p>
+              The Valence-Arousal-Temporal space extends conventional affective representation
+              by adding time as an explicit coordinate, enabling trajectory-level analysis of
+              affective dynamics.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="benchmarks" class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Benchmarks</p>
+          <h2>Experimental results</h2>
+        </div>
+        <div class="benchmarks">
+          <div class="benchmark-card">
+            <h3>Instantaneous Affect Recognition</h3>
+            <p class="score">0.8196</p>
+            <p>Weighted F1 using the proposed multimodal fusion method with ConvNeXt backbone.</p>
+          </div>
+          <div class="benchmark-card">
+            <h3>Affective Variability Estimation</h3>
+            <p class="score">0.8920</p>
+            <p>Weighted F1 using VEB with Swin Transformer V2 backbone.</p>
+          </div>
+          <div class="benchmark-card">
+            <h3>Threshold Study</h3>
+            <p class="score">0.93</p>
+            <p>F1 score at the optimal variability threshold of approximately 1.5.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Task</th>
+                <th>Model</th>
+                <th>Backbone</th>
+                <th>Accuracy</th>
+                <th>Macro F1</th>
+                <th>Weighted F1</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Valence recognition</td>
+                <td>Ours</td>
+                <td>ConvNeXt</td>
+                <td>0.8192</td>
+                <td>0.8125</td>
+                <td>0.8196</td>
+              </tr>
+              <tr>
+                <td>Valence recognition</td>
+                <td>Ours</td>
+                <td>DINOv3</td>
+                <td>0.8164</td>
+                <td>0.8113</td>
+                <td>0.8175</td>
+              </tr>
+              <tr>
+                <td>Variability estimation</td>
+                <td>Ours</td>
+                <td>Swin Transformer V2</td>
+                <td>0.8915</td>
+                <td>0.8826</td>
+                <td>0.8920</td>
+              </tr>
+              <tr>
+                <td>Variability estimation</td>
+                <td>Ours</td>
+                <td>DINOv3 Finetune</td>
+                <td>0.8853</td>
+                <td>0.8758</td>
+                <td>0.8856</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="access" class="section alt">
+        <div class="section-heading">
+          <p class="eyebrow">Data Access</p>
+          <h2>How to request FAME-T</h2>
+        </div>
+        <div class="two-column">
+          <div>
+            <p>
+              FAME-T contains sensitive face, voice, and long-term affective information.
+              Therefore, the dataset is available only for non-commercial academic research
+              after review and approval by the dataset maintainers.
+            </p>
+            <ol class="steps">
+              <li>Download and complete the FAME-T Data Use Agreement.</li>
+              <li>For student applicants, obtain a faculty advisor or principal investigator signature.</li>
+              <li>Email the signed agreement and applicant information to the maintainers.</li>
+              <li>After review and approval, access instructions will be provided by email.</li>
+            </ol>
+            <div class="access-actions">
+              <a class="button primary" href="mailto:yuec1015@gmail.com?subject=FAME-T%20Dataset%20Access%20Request">Email Access Request</a>
+              <a class="button secondary" href="FAME-T_Data_Use_Agreement.md">View DUA Draft</a>
+            </div>
+          </div>
+          <div class="compact-panel warning">
+            <h3>Access Control Notice</h3>
+            <p>
+              No direct dataset download link is provided on this website. Do not upload,
+              mirror, or redistribute any part of FAME-T without written permission.
+            </p>
+            <p>
+              If the maintainers have reasonable grounds to believe that an approved user
+              has failed to comply with the Data Use Agreement, EULA, applicable laws, or
+              ethical requirements, the maintainers may notify the user and immediately
+              suspend or revoke dataset access.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="terms" class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Terms</p>
+          <h2>Terms and conditions</h2>
+        </div>
+        <ul class="terms">
+          <li>FAME-T may be used only for non-commercial academic research.</li>
+          <li>Users may not redistribute, publish, sell, trade, sublicense, or share the dataset.</li>
+          <li>Users may not attempt to identify, re-identify, contact, or profile participants.</li>
+          <li>Users may not use the dataset for surveillance, employment screening, law enforcement decisions, or other high-stakes individual profiling.</li>
+          <li>Users must store the dataset securely and restrict access to authorized project members.</li>
+          <li>Users must cite the FAME-T paper in publications or derivative research using the dataset.</li>
+          <li>Access may be suspended or revoked immediately if the maintainers reasonably suspect violation of the agreement or relevant ethical/privacy requirements.</li>
+        </ul>
+      </section>
+
+      <section id="citation" class="section alt">
+        <div class="section-heading">
+          <p class="eyebrow">Citation</p>
+          <h2>Please cite FAME-T</h2>
+        </div>
+        <p>
+          If you use FAME-T, ASV-Net, or the benchmark results in your research, please cite
+          the paper. Replace venue and publication metadata below after acceptance.
+        </p>
+        <pre><code>@article{cui2026famet,
+  title   = {Towards Long-term In-the-Wild Affect Sensing: A Smartphone-Based Multimodal Dataset and Fusion Network},
+  author  = {Cui, Yue and Sun, Kailai},
+  journal = {To appear},
+  year    = {2026}
+}</code></pre>
+      </section>
+
+      <section id="faq" class="section">
+        <div class="section-heading">
+          <p class="eyebrow">FAQ</p>
+          <h2>Frequently asked questions</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Is the dataset publicly downloadable?</summary>
+            <p>No. FAME-T is released only through a reviewed access process because it contains sensitive face, voice, and affective information.</p>
+          </details>
+          <details>
+            <summary>Do students need advisor approval?</summary>
+            <p>Yes. Student applicants must obtain a signature from a faculty advisor, supervisor, or principal investigator.</p>
+          </details>
+          <details>
+            <summary>Can the dataset be used for commercial products?</summary>
+            <p>No. The dataset is available only for non-commercial academic research unless a separate written agreement is granted by the maintainers.</p>
+          </details>
+          <details>
+            <summary>Will sample images or audio be shown on this website?</summary>
+            <p>No private participant images or audio samples are included in this initial website version.</p>
+          </details>
+        </div>
+      </section>
+
+      <section id="code" class="section alt">
+        <div class="section-heading">
+          <p class="eyebrow">Code</p>
+          <h2>Implementation</h2>
+        </div>
+        <p>
+          Code for ASV-Net, preprocessing, and benchmark evaluation will be released after
+          internal review. The dataset itself will remain gated through the access request process.
+        </p>
+      </section>
+
+      <section id="contact" class="section contact">
+        <div class="section-heading">
+          <p class="eyebrow">Contact</p>
+          <h2>Dataset maintainers</h2>
+        </div>
+        <p>
+          For questions about FAME-T, dataset access, or collaboration, please contact:
+        </p>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Yue Cui</h3>
+            <p>Corresponding author</p>
+            <a href="mailto:yuec1015@gmail.com">yuec1015@gmail.com</a>
+          </div>
+          <div class="contact-card">
+            <h3>Kailai Sun</h3>
+            <p>Equal contribution</p>
+            <a href="mailto:skl24@mit.edu">skl24@mit.edu</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>FAME-T Dataset Project. This website contains no dataset download files or participant media.</p>
+    </footer>
+  </body>
+</html>
